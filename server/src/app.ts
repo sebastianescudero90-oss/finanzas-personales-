@@ -8,9 +8,9 @@ import { migrateFinance, ensureLocalUser } from "./finance-db.js";
 import { handleError } from "./http.js";
 import { financeRouter } from "./routes/finance.routes.js";
 
-migrate();
-migrateFinance();
-ensureLocalUser();
+await migrate();
+await migrateFinance();
+await ensureLocalUser();
 
 export function createApp(options: { serveStatic?: boolean } = {}) {
   const app = express();

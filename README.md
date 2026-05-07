@@ -266,7 +266,7 @@ La app quedó preparada para Vercel con:
 - API Express expuesta por `/api/index.ts`
 - rewrites de `/api/*` hacia la función serverless
 - fallback SPA hacia `index.html`
-- SQLite copiado a `/tmp/finance.db` en Vercel usando `data/finance.db` como semilla
+- Supabase/Postgres como base persistente recomendada para producción
 
 Comandos:
 
@@ -280,9 +280,24 @@ Variables recomendadas en Vercel:
 
 ```txt
 JWT_SECRET=change-this-secret-before-production
+SUPABASE_DATABASE_URL=postgresql://postgres.<project-ref>:<password>@<host>:6543/postgres
+DATABASE_SSL=true
 ```
 
-Nota importante: SQLite en Vercel serverless funciona como semilla/lectura inicial, pero no es persistencia fuerte para producción. Para uso real desde iPhone en cualquier lugar, el siguiente paso recomendado es migrar la base a PostgreSQL/Supabase/Neon.
+### Supabase
+
+1. Crea un proyecto en Supabase.
+2. Abre `SQL Editor` y ejecuta [docs/supabase-schema.sql](docs/supabase-schema.sql).
+3. Copia la connection string pooled de Supabase y configúrala como `SUPABASE_DATABASE_URL`.
+4. Para cargar los datos del Excel en Supabase desde tu PC:
+
+```powershell
+$env:SUPABASE_DATABASE_URL="postgresql://postgres.<project-ref>:<password>@<host>:6543/postgres"
+$env:DATABASE_SSL="true"
+npm.cmd run import:excel
+```
+
+Sin `SUPABASE_DATABASE_URL`, la app sigue usando SQLite local en `data/finance.db`.
 
 ### Recomendación real para usarla desde tu iPhone en cualquier lugar
 

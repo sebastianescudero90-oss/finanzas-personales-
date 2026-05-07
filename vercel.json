@@ -3,11 +3,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm install",
-  "functions": {
-    "api/index.ts": {
-      "includeFiles": "data/finance.db"
-    }
-  },
   "rewrites": [
     {
       "source": "/api/(.*)",

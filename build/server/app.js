@@ -7,9 +7,9 @@ import { migrate } from "./db.js";
 import { migrateFinance, ensureLocalUser } from "./finance-db.js";
 import { handleError } from "./http.js";
 import { financeRouter } from "./routes/finance.routes.js";
-migrate();
-migrateFinance();
-ensureLocalUser();
+await migrate();
+await migrateFinance();
+await ensureLocalUser();
 export function createApp(options = {}) {
     const app = express();
     const __filename = fileURLToPath(import.meta.url);
