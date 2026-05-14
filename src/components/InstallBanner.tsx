@@ -6,7 +6,35 @@ type DeferredPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 };
 
-const DISMISS_KEY = "pwa-install-banner-dismissed";
+const DISMISS_KEY = "pwa-install-banner-dismissed-v2";
+
+export function ShareAppButton({ compact = false }: { compact?: boolean }) {
+  const [copied, setCopied] = useState(false);
+
+  async function handleShare() {
+    const shareData = {
+      title: "Mis finanzas",
+      text: "Abre tu planeador financiero personal.",
+      url: window.location.origin
+    };
+
+    if (navigator.share) {
+      await navigator.share(shareData);
+      return;
+    }
+
+    await navigator.clipboard?.writeText(shareData.url);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
+  }
+
+  return (
+    <button className={compact ? "icon-text" : "primary"} type="button" onClick={() => void handleShare()}>
+      <Share2 size={16} />
+      {copied ? "Link copiado" : "Compartir"}
+    </button>
+  );
+}
 
 export function InstallBanner() {
   const [deferredPrompt, setDeferredPrompt] = useState<DeferredPromptEvent | null>(null);
@@ -36,7 +64,6 @@ export function InstallBanner() {
   }, []);
 
   if (dismissed || isStandalone) return null;
-  if (!deferredPrompt && !isiPhoneSafari) return null;
 
   async function handleInstall() {
     if (!deferredPrompt) return;
@@ -57,7 +84,9 @@ export function InstallBanner() {
         <span>
           {deferredPrompt
             ? "Puedes instalar esta app para abrirla como una aplicacion y tener acceso rapido desde tu pantalla de inicio."
-            : "En Safari toca compartir, luego usa Anadir a pantalla de inicio para guardarla como app en tu iPhone."}
+            : isiPhoneSafari
+              ? "Toca Compartir en esta tarjeta o en Safari, luego selecciona Anadir a pantalla de inicio."
+              : "Usa Compartir para enviar el link o abre el menu del navegador y elige Instalar app."}
         </span>
       </div>
       <div className="install-actions">
@@ -66,13 +95,14 @@ export function InstallBanner() {
             <Download size={16} /> Instalar app
           </button>
         ) : (
-          <div className="install-hint">
-            <Share2 size={16} />
-            <span>Compartir</span>
-            <span>+</span>
-            <span>Anadir</span>
-          </div>
+          <ShareAppButton />
         )}
+        <div className="install-hint">
+          <Share2 size={16} />
+          <span>Compartir</span>
+          <span>+</span>
+          <span>Anadir</span>
+        </div>
         <button className="icon-only" type="button" onClick={close} aria-label="Cerrar ayuda de instalacion">
           <X size={16} />
         </button>

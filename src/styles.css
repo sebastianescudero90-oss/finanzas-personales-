@@ -23,6 +23,7 @@ button { cursor: pointer; }
 .eyebrow { margin: 0 0 6px; color: #94a3b8; font-weight: 700; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; }
 .month-picker, .icon-text { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; }
+.icon-text { white-space: nowrap; }
 .month-picker select { border: 0; background: transparent; color: inherit; min-width: 280px; }
 .month-picker select option { background: #0f172a; color: #f8fafc; }
 
@@ -119,6 +120,7 @@ input, select { width: 100%; min-height: 42px; padding: 10px 12px; border-radius
   .topbar { flex-direction: column; }
   .main { padding: 16px; }
   .toolbar { width: 100%; justify-content: flex-start; }
+  .toolbar .icon-text { flex: 1 1 auto; }
   .month-picker select { min-width: 180px; }
   .form-row, .table-row, .transaction-row, .planner-income-row, .planner-budget-row, .month-row, .month-form-grid { grid-template-columns: 1fr; min-width: 0; }
   .legend-row { grid-template-columns: 1fr; }

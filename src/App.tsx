@@ -1,4 +1,4 @@
-import { BarChart3, CalendarRange, Download, LayoutDashboard, PiggyBank, Settings, TableProperties, Upload } from "lucide-react";
+import { BarChart3, CalendarRange, Download, LayoutDashboard, PiggyBank, Settings, TableProperties } from "lucide-react";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { NavLink, Route, Routes } from "react-router-dom";
 import { api } from "./lib/api";
@@ -7,7 +7,7 @@ import { DashboardPage } from "./pages/Dashboard";
 import { PlannerPage } from "./pages/Planner";
 import { ReportsPage } from "./pages/Reports";
 import { SettingsPage } from "./pages/Settings";
-import { InstallBanner } from "./components/InstallBanner";
+import { InstallBanner, ShareAppButton } from "./components/InstallBanner";
 
 type WorkspaceContextValue = {
   months: MonthOption[];
@@ -96,6 +96,7 @@ export function App() {
                   ))}
                 </select>
               </label>
+              <ShareAppButton compact />
               {currentMonthId && (
                 <>
                   <a className="icon-text" href={api.exportMonthXlsxUrl(currentMonthId)}><Download size={16} /> Excel</a>
